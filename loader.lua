@@ -79,21 +79,29 @@ local function makeDraggable(guiObject)
     local dragStart = nil
     local startPos = nil
     
-local function startDrag(input, obj)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        -- Не начинаем перетаскивание, если элемент интерактивный
-        if obj:IsA("TextButton") or obj:IsA("ScrollingFrame") or obj:IsA("TextBox") then
-            return
+    local function startDrag(input, obj)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            -- Если кликнули на сам guiObject (например, OpenBtn) — разрешаем перетаскивание
+            if obj == guiObject then
+                dragging = true
+                dragStart = input.Position
+                startPos = guiObject.Position
+                return
+            end
+            
+            -- Не начинаем перетаскивание, если элемент интерактивный (потомок)
+            if obj:IsA("TextButton") or obj:IsA("ScrollingFrame") or obj:IsA("TextBox") then
+                return
+            end
+            -- Не начинаем перетаскивание, если элемент находится внутри контейнера вкладок
+            if obj:FindFirstAncestor("MenuContainer") then
+                return
+            end
+            dragging = true
+            dragStart = input.Position
+            startPos = guiObject.Position
         end
-        -- Не начинаем перетаскивание, если элемент находится внутри контейнера вкладок
-        if obj:FindFirstAncestor("MenuContainer") then
-            return
-        end
-        dragging = true
-        dragStart = input.Position
-        startPos = guiObject.Position
     end
-end
     
     local function stopDrag(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -101,7 +109,6 @@ end
         end
     end
     
-    -- Добавляем обработчики на сам фрейм и всех его потомков
     local function addHandlers(obj)
         if obj:IsA("GuiObject") then
             obj.InputBegan:Connect(function(input)
@@ -116,10 +123,8 @@ end
         addHandlers(descendant)
     end
     
-    -- Обработчик для новых потомков
     guiObject.DescendantAdded:Connect(addHandlers)
     
-    -- Глобальный обработчик движения
     UserInputService.InputChanged:Connect(function(input)
         if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
             local delta = input.Position - dragStart
