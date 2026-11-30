@@ -1165,9 +1165,9 @@ local CategoriesData = {
  ContactsBtn.Parent = FoldersContainer
 end
 local PARTS = {
-{ name = "part1_gameplay", url = "https://raw.githubusercontent.com/Remurka69/Rite-Menu-v1/refs/heads/main/part1_gameplay.lua" },
-{ name = "part2_modules",  url = "https://raw.githubusercontent.com/Remurka69/Rite-Menu-v1/refs/heads/main/part2_modules.lua" },
-{ name = "part3_settings", url = "https://raw.githubusercontent.com/Remurka69/Rite-Menu-v1/refs/heads/main/part3_settings.lua" },
+{ name = "part1_gameplay", url = "https://raw.githubusercontent.com/Remurka69/Rite-Menu-v2/refs/heads/main/part1_gameplay.lua" },
+{ name = "part2_modules",  url = "https://raw.githubusercontent.com/Remurka69/Rite-Menu-v2/refs/heads/main/part2_modules.lua" },
+{ name = "part3_settings", url = "https://raw.githubusercontent.com/Remurka69/Rite-Menu-v2/refs/heads/main/part3_settings.lua" },
 }
 local function getFreshCode(url)
 local sep = url:find("?", 1, true) and "&" or "?"
@@ -1218,5 +1218,5 @@ end
 print("[Loader] Все модули обработаны.")
 task.wait(0.5) -- Дать время UI обновиться
 if Ctx.Notify then
-Ctx.Notify("Rite Cheat", "TEST51Меню загружено! Приятной игры❤️.", 5, "success")
+Ctx.Notify("Rite Cheat", "Меню загружено! Приятной игры❤️.", 5, "success")
 end
